@@ -7,244 +7,334 @@
   <meta name="description" content="Ramsha Khan, software developer working on applied AI, machine learning and automation.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: light dark;
-      --bg: #ffffff;
-      --ink: #111317;
-      --muted: #5c636e;
-      --line: #e6e8eb;
-      --soft: #f6f7f8;
-      --accent: #1d4ed8;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0f1113;
-        --ink: #eceef0;
-        --muted: #9aa1ab;
-        --line: #24282d;
-        --soft: #16191c;
-        --accent: #7aa2ff;
-      }
+      --navy: #0b1433;
+      --navy-2: #131f47;
+      --blue: #3b4fd8;
+      --teal: #4fc1c6;
+      --yellow: #f7e463;
+      --red: #e8452c;
+      --bg: light-dark(#ffffff, #0a0f24);
+      --soft: light-dark(#f3f5fb, #0f1630);
+      --panel: light-dark(#ffffff, #111a38);
+      --ink: light-dark(#0b1433, #e9ecf7);
+      --muted: light-dark(#4a5478, #a3acc9);
+      --line: light-dark(#dfe3ef, #222c52);
+      --link: light-dark(#3b4fd8, #8f9dff);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
     html { scroll-behavior: smooth; scroll-padding-top: 80px; }
     body {
       background: var(--bg);
       color: var(--ink);
-      font: 17px/1.6 "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font: 17px/1.6 "Red Hat Text", system-ui, -apple-system, "Segoe UI", sans-serif;
       overflow-x: clip;
       -webkit-font-smoothing: antialiased;
     }
+    h1, h2, h3 { font-family: "Red Hat Display", system-ui, sans-serif; line-height: 1.08; letter-spacing: -0.01em; }
     a { color: inherit; }
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 max(5vw, 20px); }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 max(5vw, 20px); }
+    a:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
 
-    header {
-      position: sticky; top: 0; z-index: 5;
-      background: var(--bg);
-      border-bottom: 1px solid var(--line);
+    /* Header + hero share the navy field */
+    .top { background: var(--navy); color: #fff; }
+    header .wrap { display: flex; justify-content: space-between; align-items: center; height: 76px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .brand { display: flex; align-items: center; gap: 12px; font-family: "Red Hat Display", sans-serif; font-weight: 800; font-size: 1.1rem; text-decoration: none; }
+    .mark { width: 34px; height: 34px; border-radius: 8px; background: var(--blue); display: grid; place-items: center; font-size: 0.95rem; }
+    header nav { display: flex; gap: 32px; }
+    header nav a { color: #b9c1e0; text-decoration: none; font-weight: 500; font-size: 0.95rem; }
+    header nav a:hover { color: #fff; }
+
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: center; padding: clamp(56px, 9vw, 110px) 0 clamp(64px, 10vw, 120px); }
+    .hero h1 { font-size: clamp(2.4rem, 5.2vw, 3.6rem); font-weight: 800; }
+    .hero p { color: #b9c1e0; font-size: 1.15rem; max-width: 52ch; margin-top: 22px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+    .btn {
+      display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px;
+      border-radius: 8px; font-weight: 600; text-decoration: none; font-size: 0.98rem;
+      transition: background .15s, color .15s;
     }
-    header .wrap { display: flex; justify-content: space-between; align-items: center; height: 68px; }
-    header .name { font-weight: 700; text-decoration: none; font-size: 1.05rem; }
-    header nav { display: flex; gap: 28px; }
-    header nav a { text-decoration: none; color: var(--muted); font-size: 0.95rem; }
-    header nav a:hover { color: var(--ink); }
+    .btn.light { background: #fff; color: var(--navy); }
+    .btn.light:hover { background: var(--teal); }
+    .btn.line { border: 1px solid rgba(255,255,255,0.35); color: #fff; }
+    .btn.line:hover { border-color: #fff; background: rgba(255,255,255,0.06); }
 
-    .intro { padding: clamp(72px, 12vw, 140px) 0 clamp(56px, 9vw, 104px); border-bottom: 1px solid var(--line); }
-    .intro h1 { font-size: clamp(2.3rem, 5.5vw, 3.4rem); line-height: 1.08; font-weight: 700; letter-spacing: -0.02em; max-width: 16ch; }
-    .intro p { color: var(--muted); font-size: 1.15rem; max-width: 58ch; margin-top: 24px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
-    .button {
-      display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px;
-      border-radius: 6px; font-weight: 600; font-size: 0.95rem; text-decoration: none;
-      border: 1px solid var(--ink);
+    /* Hero picture: an activity field in the category colours */
+    .field { background: var(--navy-2); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: clamp(18px, 3vw, 28px); }
+    .cells { display: grid; grid-template-rows: repeat(7, auto); grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 5px; }
+    .cells i { aspect-ratio: 1; border-radius: 3px; background: rgba(255,255,255,0.06); }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 20px; font-size: 0.88rem; color: #b9c1e0; }
+    .legend span { display: inline-flex; align-items: center; gap: 8px; }
+    .legend b { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+    /* Sections */
+    section { padding: clamp(64px, 9vw, 110px) 0; }
+    .head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: end; margin-bottom: 44px; }
+    .head h2 { font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 800; }
+    .head p { color: var(--muted); max-width: 48ch; justify-self: end; }
+
+    /* Category bar */
+    .bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; margin-bottom: 44px; }
+    .bar i { display: block; }
+
+    /* Project grid */
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .card {
+      display: flex; flex-direction: column; background: var(--panel);
+      border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+      transition: transform .2s, box-shadow .2s;
     }
-    .button.solid { background: var(--ink); color: var(--bg); }
-    .button.solid:hover { opacity: 0.88; }
-    .button.plain:hover { background: var(--soft); }
-
-    section { padding: clamp(56px, 9vw, 96px) 0; border-bottom: 1px solid var(--line); }
-    .head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 40px; }
-    h2 { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.01em; }
-    .head p { color: var(--muted); }
-
-    .project {
-      display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px;
-      padding: 32px 0; border-top: 1px solid var(--line);
+    .card:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(11, 20, 51, 0.12); }
+    .cover {
+      background: var(--c); color: var(--on);
+      padding: 28px 30px; min-height: 168px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
     }
-    .project:last-child { border-bottom: 1px solid var(--line); }
-    .meta { color: var(--muted); font-size: 0.92rem; }
-    .meta strong { display: block; color: var(--ink); font-weight: 600; margin-bottom: 4px; }
-    .project h3 { font-size: 1.35rem; font-weight: 700; margin-bottom: 8px; }
-    .project h3 a { text-decoration: none; }
-    .project h3 a:hover { color: var(--accent); }
-    .project p { color: var(--muted); max-width: 62ch; }
-    .links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 14px; font-size: 0.92rem; }
-    .links a { color: var(--accent); text-decoration: none; font-weight: 600; }
-    .links a:hover { text-decoration: underline; }
-    .links span { color: var(--muted); }
-    .links span a { color: var(--muted); font-weight: 400; text-decoration: underline; }
+    .cover small { font-weight: 600; font-size: 0.9rem; opacity: 0.85; }
+    .cover h3 { font-size: clamp(1.6rem, 2.6vw, 2rem); font-weight: 800; }
+    .body { padding: 26px 30px 28px; display: flex; flex-direction: column; flex: 1; }
+    .body p { color: var(--muted); }
+    .stack { margin-top: 16px; font-size: 0.9rem; color: var(--ink); font-weight: 500; }
+    .foot { margin-top: auto; padding-top: 22px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 0.9rem; }
+    .foot a.repo { color: var(--link); font-weight: 600; text-decoration: none; }
+    .foot a.repo:hover { text-decoration: underline; }
+    .foot span { color: var(--muted); }
+    .foot span a { text-decoration: underline; }
 
-    .areas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
-    .areas h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; }
-    .areas p { color: var(--muted); font-size: 0.98rem; }
-    .stack { margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; }
-    .stack p { color: var(--muted); }
+    .card.wide { grid-column: 1 / -1; flex-direction: row; }
+    .card.wide .cover { width: 44%; flex: none; min-height: 280px; }
+    .wave { display: flex; align-items: center; gap: 5px; height: 72px; }
+    .wave i { flex: 1; max-width: 8px; border-radius: 4px; background: rgba(255,255,255,0.85); }
 
-    .contact { border-bottom: 0; }
-    .contact h2 { font-size: clamp(1.9rem, 4vw, 2.5rem); max-width: 20ch; line-height: 1.15; }
-    .contact p { color: var(--muted); margin-top: 16px; max-width: 52ch; }
+    .blue { --c: var(--blue); --on: #fff; }
+    .teal { --c: var(--teal); --on: var(--navy); }
+    .yellow { --c: var(--yellow); --on: var(--navy); }
+    .red { --c: var(--red); --on: #fff; }
 
-    footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 0.88rem; }
-    footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    /* Focus */
+    .focus { background: var(--soft); }
+    .areas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .area { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 30px; }
+    .area b { display: block; width: 40px; height: 40px; border-radius: 10px; background: var(--c); margin-bottom: 22px; }
+    .area h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: 10px; }
+    .area p { color: var(--muted); }
+    .tools { margin-top: 24px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 24px 30px; display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 24px; align-items: center; }
+    .tools strong { font-family: "Red Hat Display", sans-serif; font-weight: 800; font-size: 1.1rem; }
+    .tools ul { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+    .tools li { border: 1px solid var(--line); border-radius: 8px; padding: 6px 14px; font-size: 0.92rem; font-weight: 500; }
 
-    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+    /* Contact */
+    .contact { background: var(--navy); color: #fff; }
+    .contact .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: center; }
+    .contact h2 { font-size: clamp(2rem, 4.2vw, 3rem); font-weight: 800; max-width: 18ch; }
+    .contact p { color: #b9c1e0; margin-top: 14px; max-width: 50ch; }
 
-    @media (max-width: 760px) {
-      .project, .stack { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-      .areas { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    footer { background: var(--navy); color: #8d96b8; font-size: 0.88rem; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 26px; padding-bottom: 26px; border-top: 1px solid rgba(255,255,255,0.1); }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: minmax(0, 1fr); }
+      .head { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+      .head p { justify-self: start; }
+      .areas { grid-template-columns: minmax(0, 1fr); }
+      .card.wide { flex-direction: column; }
+      .card.wide .cover { width: auto; min-height: 220px; }
+    }
+    @media (max-width: 680px) {
+      .grid { grid-template-columns: minmax(0, 1fr); }
       header nav { gap: 18px; }
+      .tools { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+      .contact .wrap { grid-template-columns: minmax(0, 1fr); }
+      .cells i:nth-child(n+127) { display: none; }
     }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .card, .btn { transition: none; }
+      .card:hover { transform: none; }
+    }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="wrap">
-      <a class="name" href="#">Ramsha Khan</a>
-      <nav>
-        <a href="#work">Work</a>
-        <a href="#about">About</a>
-        <a href="https://github.com/ramshakhan3222" target="_blank" rel="noopener">GitHub</a>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <div class="intro">
+  <div class="top">
+    <header>
       <div class="wrap">
-        <h1>Software developer working on applied AI and automation.</h1>
-        <p>I work on practical tools that put machine learning and language models to use: voice agents, research assistants, media generation and SEO tooling.</p>
+        <a class="brand" href="#"><span class="mark">RK</span>Ramsha Khan</a>
+        <nav>
+          <a href="#work">Work</a>
+          <a href="#focus">Focus</a>
+          <a href="https://github.com/ramshakhan3222" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <div class="wrap hero">
+      <div>
+        <h1>Software developer building applied AI and automation tools.</h1>
+        <p>I work on practical software that puts machine learning and language models to use: voice agents, research assistants, media generation and SEO tooling.</p>
         <div class="actions">
-          <a class="button solid" href="#work">Selected work</a>
-          <a class="button plain" href="https://github.com/ramshakhan3222" target="_blank" rel="noopener">GitHub profile</a>
+          <a class="btn light" href="#work">See my work</a>
+          <a class="btn line" href="https://github.com/ramshakhan3222" target="_blank" rel="noopener">GitHub profile</a>
+        </div>
+      </div>
+      <div class="field" aria-hidden="true">
+        <div class="cells" id="cells"></div>
+        <div class="legend">
+          <span><b style="background:var(--blue)"></b>Voice AI</span>
+          <span><b style="background:var(--teal)"></b>Generative AI</span>
+          <span><b style="background:var(--yellow)"></b>Machine learning</span>
+          <span><b style="background:var(--red)"></b>SEO automation</span>
         </div>
       </div>
     </div>
+  </div>
 
+  <main>
     <section id="work">
       <div class="wrap">
         <div class="head">
           <h2>Selected work</h2>
-          <p>Open-source projects, all on GitHub.</p>
+          <p>Five open-source projects across voice, generative AI, machine learning and SEO automation.</p>
         </div>
 
-        <article class="project">
-          <div class="meta"><strong>Voice AI</strong>Python, FastAPI, WebSockets</div>
-          <div>
-            <h3><a href="https://github.com/ramshakhan3222/talkback-ai" target="_blank" rel="noopener">TalkBack AI</a></h3>
-            <p>Real-time spoken conversation with a language model in the browser. Streams speech-to-text, model responses and text-to-speech with low latency, and handles interruptions mid-sentence.</p>
-            <div class="links">
-              <a href="https://github.com/ramshakhan3222/talkback-ai" target="_blank" rel="noopener">Repository</a>
-              <span>Built on <a href="https://github.com/KoljaB/RealtimeVoiceChat" target="_blank" rel="noopener">RealtimeVoiceChat</a></span>
-            </div>
-          </div>
-        </article>
+        <div class="bar" aria-hidden="true">
+          <i style="width:20%;background:var(--blue)"></i>
+          <i style="width:40%;background:var(--teal)"></i>
+          <i style="width:20%;background:var(--yellow)"></i>
+          <i style="width:20%;background:var(--red)"></i>
+        </div>
 
-        <article class="project">
-          <div class="meta"><strong>Generative AI</strong>Python, LLM agents, RAG</div>
-          <div>
-            <h3><a href="https://github.com/ramshakhan3222/deep-research-agent" target="_blank" rel="noopener">Deep Research Agent</a></h3>
-            <p>An autonomous agent that investigates a question across the web and local documents, then writes a structured report with citations. Works with any major LLM provider.</p>
-            <div class="links">
-              <a href="https://github.com/ramshakhan3222/deep-research-agent" target="_blank" rel="noopener">Repository</a>
-              <span>Built on <a href="https://github.com/assafelovic/gpt-researcher" target="_blank" rel="noopener">GPT Researcher</a></span>
+        <div class="grid">
+          <article class="card wide blue">
+            <div class="cover">
+              <small>Voice AI</small>
+              <div class="wave" id="wave" aria-hidden="true"></div>
+              <h3>TalkBack AI</h3>
             </div>
-          </div>
-        </article>
+            <div class="body">
+              <p>Real-time spoken conversation with a language model in the browser. It streams speech-to-text, model responses and text-to-speech with low latency, and handles interruptions mid-sentence so the conversation feels natural.</p>
+              <div class="stack">Python · FastAPI · WebSockets · Whisper · TTS</div>
+              <div class="foot">
+                <a class="repo" href="https://github.com/ramshakhan3222/talkback-ai" target="_blank" rel="noopener">View repository →</a>
+                <span>Built on <a href="https://github.com/KoljaB/RealtimeVoiceChat" target="_blank" rel="noopener">RealtimeVoiceChat</a></span>
+              </div>
+            </div>
+          </article>
 
-        <article class="project">
-          <div class="meta"><strong>Generative AI</strong>Python, Streamlit, TTS, video</div>
-          <div>
-            <h3><a href="https://github.com/ramshakhan3222/shortsmith-ai" target="_blank" rel="noopener">ShortSmith AI</a></h3>
-            <p>Generates a finished short video from a topic: an AI-written script, matched stock footage, voiceover, subtitles and music. Runs as a web app or through an API.</p>
-            <div class="links">
-              <a href="https://github.com/ramshakhan3222/shortsmith-ai" target="_blank" rel="noopener">Repository</a>
-              <span>Built on <a href="https://github.com/harry0703/MoneyPrinterTurbo" target="_blank" rel="noopener">MoneyPrinterTurbo</a></span>
+          <article class="card teal">
+            <div class="cover"><small>Generative AI</small><h3>Deep Research Agent</h3></div>
+            <div class="body">
+              <p>An autonomous agent that investigates a question across the web and local documents, then writes a structured report with citations.</p>
+              <div class="stack">Python · LLM agents · RAG</div>
+              <div class="foot">
+                <a class="repo" href="https://github.com/ramshakhan3222/deep-research-agent" target="_blank" rel="noopener">View repository →</a>
+                <span>Built on <a href="https://github.com/assafelovic/gpt-researcher" target="_blank" rel="noopener">GPT Researcher</a></span>
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <article class="project">
-          <div class="meta"><strong>Machine learning</strong>Python, ONNX Runtime, computer vision</div>
-          <div>
-            <h3><a href="https://github.com/ramshakhan3222/background-eraser-ai" target="_blank" rel="noopener">Background Eraser AI</a></h3>
-            <p>Removes image backgrounds using segmentation models that run entirely on the local machine. Available as a command-line tool, an HTTP server or a Docker image.</p>
-            <div class="links">
-              <a href="https://github.com/ramshakhan3222/background-eraser-ai" target="_blank" rel="noopener">Repository</a>
-              <span>Built on <a href="https://github.com/danielgatis/rembg" target="_blank" rel="noopener">rembg</a></span>
+          <article class="card teal">
+            <div class="cover"><small>Generative AI</small><h3>ShortSmith AI</h3></div>
+            <div class="body">
+              <p>Generates a finished short video from a topic: an AI-written script, matched stock footage, voiceover, subtitles and music.</p>
+              <div class="stack">Python · Streamlit · TTS · Video</div>
+              <div class="foot">
+                <a class="repo" href="https://github.com/ramshakhan3222/shortsmith-ai" target="_blank" rel="noopener">View repository →</a>
+                <span>Built on <a href="https://github.com/harry0703/MoneyPrinterTurbo" target="_blank" rel="noopener">MoneyPrinterTurbo</a></span>
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <article class="project">
-          <div class="meta"><strong>SEO automation</strong>TypeScript, Next.js, Docker</div>
-          <div>
-            <h3><a href="https://github.com/ramshakhan3222/seo-autopilot" target="_blank" rel="noopener">SEO Autopilot</a></h3>
-            <p>A self-hosted SEO platform covering site audits, rank tracking and keyword research, with AI-assisted content tools. Includes a browser extension and a WordPress plugin.</p>
-            <div class="links">
-              <a href="https://github.com/ramshakhan3222/seo-autopilot" target="_blank" rel="noopener">Repository</a>
-              <span>Built on <a href="https://github.com/IamRamgarhia/All-In-One-Free-SEO-Tool" target="_blank" rel="noopener">All-In-One Free SEO Tool</a></span>
+          <article class="card yellow">
+            <div class="cover"><small>Machine learning</small><h3>Background Eraser AI</h3></div>
+            <div class="body">
+              <p>Removes image backgrounds with segmentation models that run entirely on the local machine, as a CLI, an HTTP server or a Docker image.</p>
+              <div class="stack">Python · ONNX Runtime · Computer vision</div>
+              <div class="foot">
+                <a class="repo" href="https://github.com/ramshakhan3222/background-eraser-ai" target="_blank" rel="noopener">View repository →</a>
+                <span>Built on <a href="https://github.com/danielgatis/rembg" target="_blank" rel="noopener">rembg</a></span>
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
+
+          <article class="card red">
+            <div class="cover"><small>SEO automation</small><h3>SEO Autopilot</h3></div>
+            <div class="body">
+              <p>A self-hosted SEO platform for site audits, rank tracking and keyword research, with AI-assisted content tools and a WordPress plugin.</p>
+              <div class="stack">TypeScript · Next.js · Docker</div>
+              <div class="foot">
+                <a class="repo" href="https://github.com/ramshakhan3222/seo-autopilot" target="_blank" rel="noopener">View repository →</a>
+                <span>Built on <a href="https://github.com/IamRamgarhia/All-In-One-Free-SEO-Tool" target="_blank" rel="noopener">All-In-One SEO Tool</a></span>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section id="about">
+    <section class="focus" id="focus">
       <div class="wrap">
-        <div class="head"><h2>Focus areas</h2></div>
-        <div class="areas">
-          <div>
-            <h3>Generative AI</h3>
-            <p>Applications built on language models: agents, retrieval over documents, and pipelines that turn a prompt into a report or a video.</p>
-          </div>
-          <div>
-            <h3>Voice and machine learning</h3>
-            <p>Speech recognition and synthesis in real time, and computer vision models packaged as tools that run locally.</p>
-          </div>
-          <div>
-            <h3>Automation</h3>
-            <p>Self-hosted tooling that replaces repetitive work, especially in SEO: audits, tracking and reporting.</p>
-          </div>
+        <div class="head">
+          <h2>Focus areas</h2>
+          <p>Where my work concentrates, and the tools I use to build it.</p>
         </div>
-        <div class="stack">
-          <div class="meta"><strong>Tools</strong></div>
-          <p>Python, TypeScript, JavaScript, FastAPI, Next.js, Streamlit, ONNX Runtime, Docker, Git</p>
+        <div class="areas">
+          <div class="area teal"><b></b><h3>Generative AI</h3><p>Applications built on language models: agents, retrieval over documents, and pipelines that turn a prompt into a report or a video.</p></div>
+          <div class="area blue"><b></b><h3>Voice &amp; machine learning</h3><p>Real-time speech recognition and synthesis, and computer vision models packaged as tools that run locally.</p></div>
+          <div class="area red"><b></b><h3>Automation</h3><p>Self-hosted tooling that replaces repetitive work, especially in SEO: audits, rank tracking and reporting.</p></div>
+        </div>
+        <div class="tools">
+          <strong>Tools</strong>
+          <ul>
+            <li>Python</li><li>TypeScript</li><li>JavaScript</li><li>FastAPI</li><li>Next.js</li><li>Streamlit</li><li>ONNX Runtime</li><li>Docker</li><li>Git</li>
+          </ul>
         </div>
       </div>
     </section>
 
     <section class="contact">
       <div class="wrap">
-        <h2>Open to collaboration on AI and automation work.</h2>
-        <p>The best way to reach me is through GitHub, where all of my projects are public.</p>
-        <div class="actions">
-          <a class="button solid" href="https://github.com/ramshakhan3222" target="_blank" rel="noopener">github.com/ramshakhan3222</a>
+        <div>
+          <h2>Let's build something useful with AI.</h2>
+          <p>Open to collaboration on AI and automation projects. All of my work is public on GitHub.</p>
         </div>
+        <a class="btn light" href="https://github.com/ramshakhan3222" target="_blank" rel="noopener">Contact via GitHub</a>
       </div>
     </section>
   </main>
 
   <footer>
     <div class="wrap">
-      <span>&copy; <span id="year">2026</span> Ramsha Khan</span>
+      <span>© <span id="year">2026</span> Ramsha Khan</span>
       <span>Projects build on open-source work; see each repository for its license.</span>
     </div>
   </footer>
 
-  <script>{ document.getElementById("year").textContent = new Date().getFullYear(); }</script>
+  <script>
+  {
+    const colors = ["var(--blue)", "var(--teal)", "var(--yellow)", "var(--red)"];
+    let seed = 7;
+    const rand = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    const cells = Array.from({ length: 7 * 26 }, () => {
+      const r = rand();
+      if (r < 0.38) return "<i></i>";
+      const c = r < 0.62 ? 0 : r < 0.84 ? 1 : r < 0.94 ? 2 : 3;
+      const o = (0.55 + rand() * 0.45).toFixed(2);
+      return `<i style="background:${colors[c]};opacity:${o}"></i>`;
+    });
+    document.getElementById("cells").innerHTML = cells.join("");
+
+    const wave = Array.from({ length: 28 }, (_, i) => {
+      const h = 18 + Math.round(Math.abs(Math.sin(i * 0.55) * Math.cos(i * 0.21)) * 82);
+      return `<i style="height:${h}%"></i>`;
+    });
+    document.getElementById("wave").innerHTML = wave.join("");
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  }
+  </script>
 </body>
 </html>
