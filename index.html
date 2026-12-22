@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ramsha Khan</title>
-  <meta name="description" content="Ramsha Khan, software developer working on applied AI, machine learning and automation.">
+  <title>Ramsha Khan | AI Engineer</title>
+  <meta name="description" content="Ramsha Khan, AI Engineer building AI agents, voice AI, AI automation, RAG and generative AI applications with Python.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
@@ -13,10 +13,10 @@
       color-scheme: light dark;
       --navy: #0b1433;
       --navy-2: #131f47;
-      --blue: #3b4fd8;
-      --teal: #4fc1c6;
-      --yellow: #f7e463;
-      --red: #e8452c;
+      --blue: #2d4fd6;
+      --teal: #0e7c86;
+      --yellow: #5b4fc9;
+      --red: #475569;
       --bg: light-dark(#ffffff, #0a0f24);
       --soft: light-dark(#f3f5fb, #0f1630);
       --panel: light-dark(#ffffff, #111a38);
@@ -24,160 +24,183 @@
       --muted: light-dark(#4a5478, #a3acc9);
       --line: light-dark(#dfe3ef, #222c52);
       --link: light-dark(#3b4fd8, #8f9dff);
+      --on-navy: #b9c1e0;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
-    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
     body {
-      background: var(--bg);
-      color: var(--ink);
+      background: var(--bg); color: var(--ink);
       font: 17px/1.6 "Red Hat Text", system-ui, -apple-system, "Segoe UI", sans-serif;
-      overflow-x: clip;
-      -webkit-font-smoothing: antialiased;
+      overflow-x: clip; -webkit-font-smoothing: antialiased;
     }
-    h1, h2, h3 { font-family: "Red Hat Display", system-ui, sans-serif; line-height: 1.08; letter-spacing: -0.01em; }
+    h1, h2, h3 { font-family: "Red Hat Display", system-ui, sans-serif; line-height: 1.08; letter-spacing: -0.01em; font-weight: 800; }
     a { color: inherit; }
-    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 max(5vw, 20px); }
-    a:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
+    a:focus-visible { outline: 2px solid #9db4ff; outline-offset: 3px; border-radius: 4px; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding-left: max(5vw, 20px); padding-right: max(5vw, 20px); }
+    section { padding-top: clamp(64px, 9vw, 112px); padding-bottom: clamp(64px, 9vw, 112px); }
 
-    /* Header + hero share the navy field */
+    /* Header */
     .top { background: var(--navy); color: #fff; }
-    header .wrap { display: flex; justify-content: space-between; align-items: center; height: 76px; border-bottom: 1px solid rgba(255,255,255,0.1); }
-    .brand { display: flex; align-items: center; gap: 12px; font-family: "Red Hat Display", sans-serif; font-weight: 800; font-size: 1.1rem; text-decoration: none; }
-    .mark { width: 34px; height: 34px; border-radius: 8px; background: var(--blue); display: grid; place-items: center; font-size: 0.95rem; }
-    header nav { display: flex; gap: 32px; }
-    header nav a { color: #b9c1e0; text-decoration: none; font-weight: 500; font-size: 0.95rem; }
+    header { position: sticky; top: 0; z-index: 10; background: var(--navy); border-bottom: 1px solid rgba(255,255,255,0.1); }
+    header .wrap { display: flex; justify-content: space-between; align-items: center; height: 74px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-family: "Red Hat Display", sans-serif; font-weight: 800; font-size: 1.1rem; text-decoration: none; color: #fff; }
+    .mark { width: 36px; height: 36px; border-radius: 9px; background: var(--blue); display: grid; place-items: center; font-size: 0.95rem; }
+    header nav { display: flex; align-items: center; gap: 28px; }
+    header nav a { color: var(--on-navy); text-decoration: none; font-weight: 500; font-size: 0.95rem; }
     header nav a:hover { color: #fff; }
+    header nav a.hire { color: var(--navy); background: #fff; padding: 9px 18px; border-radius: 8px; font-weight: 600; }
+    header nav a.hire:hover { background: #dfe6ff; }
 
-    .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: center; padding-top: clamp(56px, 9vw, 110px); padding-bottom: clamp(64px, 10vw, 120px); }
-    .hero h1 { font-size: clamp(2.4rem, 5.2vw, 3.6rem); font-weight: 800; }
-    .hero p { color: #b9c1e0; font-size: 1.15rem; max-width: 52ch; margin-top: 22px; }
+    /* Hero */
+    .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: center; padding-top: clamp(56px, 8vw, 100px); padding-bottom: clamp(48px, 7vw, 84px); }
+    .status { display: inline-flex; align-items: center; gap: 10px; color: var(--on-navy); font-size: 0.95rem; margin-bottom: 22px; }
+    .status i { width: 9px; height: 9px; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 4px rgba(52,211,153,0.2); }
+    .hero h1 { font-size: clamp(2.5rem, 5.4vw, 3.8rem); }
+    .hero p { color: var(--on-navy); font-size: 1.15rem; max-width: 52ch; margin-top: 22px; }
     .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
-    .btn {
-      display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px;
-      border-radius: 8px; font-weight: 600; text-decoration: none; font-size: 0.98rem;
-      transition: background .15s, color .15s;
-    }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 8px; font-weight: 600; text-decoration: none; font-size: 0.98rem; transition: background .15s, border-color .15s; }
     .btn.light { background: #fff; color: var(--navy); }
-    .btn.light:hover { background: var(--teal); }
+    .btn.light:hover { background: #dfe6ff; }
     .btn.line { border: 1px solid rgba(255,255,255,0.35); color: #fff; }
     .btn.line:hover { border-color: #fff; background: rgba(255,255,255,0.06); }
 
-    /* Hero picture: an activity field in the category colours */
     .field { background: var(--navy-2); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: clamp(18px, 3vw, 28px); }
     .cells { display: grid; grid-template-rows: repeat(7, auto); grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 5px; }
     .cells i { aspect-ratio: 1; border-radius: 3px; background: rgba(255,255,255,0.06); }
-    .legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 20px; font-size: 0.88rem; color: #b9c1e0; }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 20px; font-size: 0.88rem; color: var(--on-navy); }
     .legend span { display: inline-flex; align-items: center; gap: 8px; }
     .legend b { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
 
-    /* Sections */
-    section { padding: clamp(64px, 9vw, 110px) 0; }
+    /* Stats strip */
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid rgba(255,255,255,0.1); }
+    .stat { padding: 30px 0 34px; }
+    .stat + .stat { padding-left: 28px; border-left: 1px solid rgba(255,255,255,0.1); }
+    .stat b { display: block; font-family: "Red Hat Display", sans-serif; font-weight: 800; font-size: clamp(1.8rem, 3.4vw, 2.5rem); line-height: 1.1; }
+    .stat b { color: #fff; }
+    .stat span { color: var(--on-navy); font-size: 0.95rem; }
+
+    /* Section heads */
     .head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: end; margin-bottom: 44px; }
-    .head h2 { font-size: clamp(2rem, 4vw, 2.75rem); font-weight: 800; }
+    .head h2 { font-size: clamp(2rem, 4vw, 2.75rem); }
     .head p { color: var(--muted); max-width: 48ch; justify-self: end; }
 
-    /* Category bar */
-    .bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; margin-bottom: 44px; }
-    .bar i { display: block; }
+    /* Services */
+    .services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .service { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 30px; display: flex; flex-direction: column; }
+    .service .sq { width: 44px; height: 44px; border-radius: 11px; background: var(--c); margin-bottom: 22px; display: grid; place-items: center; }
+    .service .sq svg { width: 22px; height: 22px; stroke: var(--on); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .service h3 { font-size: 1.3rem; margin-bottom: 10px; }
+    .service p { color: var(--muted); }
+    .service small { margin-top: auto; padding-top: 18px; color: var(--ink); font-weight: 500; font-size: 0.9rem; }
 
-    /* Project grid */
+    /* Client work */
+    .soft { background: var(--soft); }
+    .clients { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .client { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 32px; display: flex; flex-direction: column; }
+    .client .kind { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .client .kind span { font-size: 0.85rem; font-weight: 600; padding: 4px 12px; border-radius: 6px; background: var(--c); color: var(--on); }
+    .client h3 { font-size: 1.45rem; margin-bottom: 10px; }
+    .client p { color: var(--muted); }
+    .client a { margin-top: auto; padding-top: 20px; color: var(--link); font-weight: 600; text-decoration: none; font-size: 0.95rem; }
+    .client a:hover { text-decoration: underline; }
+    .more { margin-top: 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; background: var(--navy); color: #fff; border-radius: 16px; padding: 24px 32px; }
+    .more p { color: var(--on-navy); }
+    .more strong { color: #fff; }
+
+    /* Projects */
+    .bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; margin-bottom: 44px; }
     .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-    .card {
-      display: flex; flex-direction: column; background: var(--panel);
-      border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
-      transition: transform .2s, box-shadow .2s;
-    }
+    .card { display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; transition: transform .2s, box-shadow .2s; }
     .card:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(11, 20, 51, 0.12); }
-    .cover {
-      background: var(--c); color: var(--on);
-      padding: 28px 30px; min-height: 168px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
-    }
+    .cover { background: var(--c); color: var(--on); padding: 28px 30px; min-height: 160px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
     .cover small { font-weight: 600; font-size: 0.9rem; opacity: 0.85; }
-    .cover h3 { font-size: clamp(1.6rem, 2.6vw, 2rem); font-weight: 800; }
+    .cover h3 { font-size: clamp(1.6rem, 2.6vw, 2rem); }
     .body { padding: 26px 30px 28px; display: flex; flex-direction: column; flex: 1; }
     .body p { color: var(--muted); }
-    .stack { margin-top: 16px; font-size: 0.9rem; color: var(--ink); font-weight: 500; }
+    .stack { margin-top: 16px; font-size: 0.9rem; font-weight: 500; }
     .foot { margin-top: auto; padding-top: 22px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 0.9rem; }
     .foot a.repo { color: var(--link); font-weight: 600; text-decoration: none; }
     .foot a.repo:hover { text-decoration: underline; }
     .foot span { color: var(--muted); }
-    .foot span a { text-decoration: underline; }
-
     .card.wide { grid-column: 1 / -1; flex-direction: row; }
-    .card.wide .cover { width: 44%; flex: none; min-height: 280px; }
+    .card.wide .cover { width: 44%; flex: none; min-height: 270px; }
     .wave { display: flex; align-items: center; gap: 5px; height: 72px; }
     .wave i { flex: 1; max-width: 8px; border-radius: 4px; background: rgba(255,255,255,0.85); }
 
     .blue { --c: var(--blue); --on: #fff; }
-    .teal { --c: var(--teal); --on: var(--navy); }
-    .yellow { --c: var(--yellow); --on: var(--navy); }
+    .teal { --c: var(--teal); --on: #fff; }
+    .yellow { --c: var(--yellow); --on: #fff; }
     .red { --c: var(--red); --on: #fff; }
 
-    /* Focus */
-    .focus { background: var(--soft); }
-    .areas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-    .area { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 30px; }
-    .area b { display: block; width: 40px; height: 40px; border-radius: 10px; background: var(--c); margin-bottom: 22px; }
-    .area h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: 10px; }
-    .area p { color: var(--muted); }
-    .tools { margin-top: 24px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 24px 30px; display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 24px; align-items: center; }
-    .tools strong { font-family: "Red Hat Display", sans-serif; font-weight: 800; font-size: 1.1rem; }
-    .tools ul { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
-    .tools li { border: 1px solid var(--line); border-radius: 8px; padding: 6px 14px; font-size: 0.92rem; font-weight: 500; }
+    /* Skills */
+    .skills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+    .group { border-top: 3px solid var(--c); padding-top: 18px; }
+    .group h3 { font-size: 1.1rem; margin-bottom: 14px; }
+    .group ul { list-style: none; display: grid; gap: 8px; color: var(--muted); }
 
     /* Contact */
     .contact { background: var(--navy); color: #fff; }
-    .contact .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: center; }
-    .contact h2 { font-size: clamp(2rem, 4.2vw, 3rem); font-weight: 800; max-width: 18ch; }
-    .contact p { color: #b9c1e0; margin-top: 14px; max-width: 50ch; }
+    .contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
+    .contact h2 { font-size: clamp(2.1rem, 4.4vw, 3.1rem); max-width: 16ch; }
+    .contact .lead { color: var(--on-navy); margin-top: 16px; max-width: 46ch; }
+    .channels { display: grid; gap: 14px; }
+    .channel { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 24px; border-radius: 14px; background: var(--navy-2); border: 1px solid rgba(255,255,255,0.08); text-decoration: none; transition: border-color .15s, background .15s; }
+    .channel:hover { border-color: #9db4ff; background: #17245a; }
+    .channel small { display: block; color: var(--on-navy); font-size: 0.85rem; }
+    .channel strong { font-weight: 600; overflow-wrap: anywhere; }
+    .channel em { font-style: normal; color: #9db4ff; font-weight: 600; flex: none; }
 
     footer { background: var(--navy); color: #8d96b8; font-size: 0.88rem; }
     footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 26px; padding-bottom: 26px; border-top: 1px solid rgba(255,255,255,0.1); }
 
-    @media (max-width: 900px) {
-      .hero { grid-template-columns: minmax(0, 1fr); }
+    @media (max-width: 960px) {
+      .hero, .contact-grid { grid-template-columns: minmax(0, 1fr); }
       .head { grid-template-columns: minmax(0, 1fr); gap: 12px; }
       .head p { justify-self: start; }
-      .areas { grid-template-columns: minmax(0, 1fr); }
+      .services { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+      .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stat:nth-child(3) { padding-left: 0; border-left: 0; }
+      .stat:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,0.1); }
       .card.wide { flex-direction: column; }
-      .card.wide .cover { width: auto; min-height: 220px; }
+      .card.wide .cover { width: auto; min-height: 210px; }
     }
     @media (max-width: 680px) {
-      .grid { grid-template-columns: minmax(0, 1fr); }
-      header nav { gap: 18px; }
-      .tools { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-      .contact .wrap { grid-template-columns: minmax(0, 1fr); }
+      header nav a:not(.hire) { display: none; }
+      .services, .clients, .grid, .skills { grid-template-columns: minmax(0, 1fr); }
       .cells i:nth-child(n+127) { display: none; }
+      .more { padding: 22px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .card, .btn { transition: none; }
+      .card, .btn, .channel { transition: none; }
       .card:hover { transform: none; }
     }
   </style>
 </head>
 <body>
 
-  <div class="top">
-    <header>
-      <div class="wrap">
-        <a class="brand" href="#"><span class="mark">RK</span>Ramsha Khan</a>
-        <nav>
-          <a href="#work">Work</a>
-          <a href="#focus">Focus</a>
-          <a href="https://github.com/ramshakhan3222" target="_blank" rel="noopener">GitHub</a>
-        </nav>
-      </div>
-    </header>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="#"><span class="mark">RK</span>Ramsha Khan</a>
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#skills">Skills</a>
+        <a class="hire" href="#contact">Hire me</a>
+      </nav>
+    </div>
+  </header>
 
+  <div class="top">
     <div class="wrap hero">
       <div>
-        <h1>Software developer building applied AI and automation tools.</h1>
-        <p>I work on practical software that puts machine learning and language models to use: voice agents, research assistants, media generation and SEO tooling.</p>
+        <div class="status"><i></i>Available for new projects · Miami, FL</div>
+        <h1>AI Engineer building agents, automation and voice AI.</h1>
+        <p>I build AI agents, AI automation, voice AI and LLM-powered applications in Python, including RAG systems and generative AI tools, that solve real business problems.</p>
         <div class="actions">
-          <a class="btn light" href="#work">See my work</a>
-          <a class="btn line" href="https://github.com/ramshakhan3222" target="_blank" rel="noopener">GitHub profile</a>
+          <a class="btn light" href="https://www.upwork.com/freelancers/~019d8d0c1aa945c75b" target="_blank" rel="noopener">Hire me on Upwork</a>
+          <a class="btn line" href="#work">See my work</a>
         </div>
       </div>
       <div class="field" aria-hidden="true">
@@ -186,27 +209,107 @@
           <span><b style="background:var(--blue)"></b>Voice AI</span>
           <span><b style="background:var(--teal)"></b>Generative AI</span>
           <span><b style="background:var(--yellow)"></b>Machine learning</span>
-          <span><b style="background:var(--red)"></b>SEO automation</span>
+          <span><b style="background:var(--red)"></b>Automation</span>
         </div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat"><b>8+ years</b><span>Experience</span></div>
+        <div class="stat"><b>100+</b><span>Systems delivered</span></div>
+        <div class="stat"><b>50+</b><span>Workflows automated</span></div>
+        <div class="stat"><b>95%+</b><span>AI accuracy</span></div>
       </div>
     </div>
   </div>
 
   <main>
+    <section id="services">
+      <div class="wrap">
+        <div class="head">
+          <h2>What I build</h2>
+          <p>AI systems that capture leads, automate operations and serve customers, so teams can focus on growth.</p>
+        </div>
+        <div class="services">
+          <div class="service teal">
+            <div class="sq"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 7V4M9 12h.01M15 12h.01M9 16h6"/></svg></div>
+            <h3>AI agents</h3>
+            <p>Autonomous agents that research, reason and take action across your tools, from support assistants to internal copilots.</p>
+            <small>LangChain · OpenAI API · Claude</small>
+          </div>
+          <div class="service blue">
+            <div class="sq"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+            <h3>Voice AI agents</h3>
+            <p>Real-time voice agents that answer calls, qualify leads and book appointments with natural conversation.</p>
+            <small>Speech-to-text · TTS · LLMs</small>
+          </div>
+          <div class="service red">
+            <div class="sq"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H14a4 4 0 0 1 4 4v5.5M6 8.5V18h9.5"/></svg></div>
+            <h3>AI automation</h3>
+            <p>Workflows that remove repetitive work: lead capture, CRM updates, document handling and reporting.</p>
+            <small>n8n · Make.com · Zapier · HighLevel</small>
+          </div>
+          <div class="service yellow">
+            <div class="sq"><svg viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5z"/><path d="M9 12h6M9 16h4"/></svg></div>
+            <h3>RAG &amp; knowledge assistants</h3>
+            <p>Assistants that answer from your own documents with sources, for compliance, training and support.</p>
+            <small>Retrieval Augmented Generation · LLMs</small>
+          </div>
+          <div class="service teal">
+            <div class="sq"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z"/></svg></div>
+            <h3>Generative AI apps</h3>
+            <p>LLM-powered products such as chatbots, content and media generation, built as full applications.</p>
+            <small>Python · Next.js · API integration</small>
+          </div>
+          <div class="service blue">
+            <div class="sq"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M8 15l4-5 3 3 5-6"/></svg></div>
+            <h3>Machine learning</h3>
+            <p>Models for classification, prediction and computer vision, packaged so they run reliably in production.</p>
+            <small>Python · ML pipelines</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="soft" id="clients">
+      <div class="wrap">
+        <div class="head">
+          <h2>Client work</h2>
+          <p>Selected projects from my Upwork portfolio.</p>
+        </div>
+        <div class="clients">
+          <article class="client">
+            <div class="kind"><span style="background:var(--teal);color:#fff">AI agent development</span><span style="background:var(--red);color:#fff">AI automation</span></div>
+            <h3>RAG Compliance AI Agent &amp; Document Automation</h3>
+            <p>A compliance assistant built as a RAG AI agent, with document automation.</p>
+            <a href="https://www.upwork.com/freelancers/~019d8d0c1aa945c75b" target="_blank" rel="noopener">View on Upwork →</a>
+          </article>
+          <article class="client">
+            <div class="kind"><span style="background:var(--blue);color:#fff">AI agent development</span><span style="background:var(--yellow);color:#fff">Claude</span></div>
+            <h3>Claude RAG AI Coach &amp; Knowledge Assistant</h3>
+            <p>An AI coach and knowledge assistant for Safe &amp; Together, built on Claude with RAG.</p>
+            <a href="https://www.upwork.com/freelancers/~019d8d0c1aa945c75b" target="_blank" rel="noopener">View on Upwork →</a>
+          </article>
+        </div>
+        <div class="more">
+          <p><strong>9 portfolio projects</strong> and a Rising Talent badge on Upwork.</p>
+          <a class="btn light" href="https://www.upwork.com/freelancers/~019d8d0c1aa945c75b" target="_blank" rel="noopener">See full Upwork profile</a>
+        </div>
+      </div>
+    </section>
+
     <section id="work">
       <div class="wrap">
         <div class="head">
-          <h2>Selected work</h2>
-          <p>Five open-source projects across voice, generative AI, machine learning and SEO automation.</p>
+          <h2>Open-source projects</h2>
+          <p>Projects I maintain on GitHub across voice, generative AI, machine learning and SEO automation.</p>
         </div>
-
         <div class="bar" aria-hidden="true">
           <i style="width:20%;background:var(--blue)"></i>
           <i style="width:40%;background:var(--teal)"></i>
           <i style="width:20%;background:var(--yellow)"></i>
           <i style="width:20%;background:var(--red)"></i>
         </div>
-
         <div class="grid">
           <article class="card wide blue">
             <div class="cover">
@@ -223,7 +326,6 @@
               </div>
             </div>
           </article>
-
           <article class="card teal">
             <div class="cover"><small>Generative AI</small><h3>Deep Research Agent</h3></div>
             <div class="body">
@@ -235,7 +337,6 @@
               </div>
             </div>
           </article>
-
           <article class="card teal">
             <div class="cover"><small>Generative AI</small><h3>ShortSmith AI</h3></div>
             <div class="body">
@@ -247,7 +348,6 @@
               </div>
             </div>
           </article>
-
           <article class="card yellow">
             <div class="cover"><small>Machine learning</small><h3>Background Eraser AI</h3></div>
             <div class="body">
@@ -259,7 +359,6 @@
               </div>
             </div>
           </article>
-
           <article class="card red">
             <div class="cover"><small>SEO automation</small><h3>SEO Autopilot</h3></div>
             <div class="body">
@@ -275,41 +374,40 @@
       </div>
     </section>
 
-    <section class="focus" id="focus">
+    <section class="soft" id="skills">
       <div class="wrap">
         <div class="head">
-          <h2>Focus areas</h2>
-          <p>Where my work concentrates, and the tools I use to build it.</p>
+          <h2>Skills</h2>
+          <p>The tools and platforms I work with day to day.</p>
         </div>
-        <div class="areas">
-          <div class="area teal"><b></b><h3>Generative AI</h3><p>Applications built on language models: agents, retrieval over documents, and pipelines that turn a prompt into a report or a video.</p></div>
-          <div class="area blue"><b></b><h3>Voice &amp; machine learning</h3><p>Real-time speech recognition and synthesis, and computer vision models packaged as tools that run locally.</p></div>
-          <div class="area red"><b></b><h3>Automation</h3><p>Self-hosted tooling that replaces repetitive work, especially in SEO: audits, rank tracking and reporting.</p></div>
-        </div>
-        <div class="tools">
-          <strong>Tools</strong>
-          <ul>
-            <li>Python</li><li>TypeScript</li><li>JavaScript</li><li>FastAPI</li><li>Next.js</li><li>Streamlit</li><li>ONNX Runtime</li><li>Docker</li><li>Git</li>
-          </ul>
+        <div class="skills">
+          <div class="group teal"><h3>AI &amp; LLMs</h3><ul><li>AI agent development</li><li>Large language models</li><li>Retrieval augmented generation</li><li>OpenAI API</li><li>Claude</li><li>LangChain</li></ul></div>
+          <div class="group blue"><h3>Voice &amp; ML</h3><ul><li>AI voice agent development</li><li>AI chatbots</li><li>Machine learning</li><li>Generative AI</li><li>AI app development</li></ul></div>
+          <div class="group red"><h3>Automation</h3><ul><li>n8n</li><li>Make.com</li><li>Zapier</li><li>HighLevel</li><li>API integration</li></ul></div>
+          <div class="group yellow"><h3>Engineering</h3><ul><li>Python</li><li>Next.js</li><li>TypeScript</li><li>FastAPI</li><li>Docker</li><li>Git</li></ul></div>
         </div>
       </div>
     </section>
 
-    <section class="contact">
-      <div class="wrap">
+    <section class="contact" id="contact">
+      <div class="wrap contact-grid">
         <div>
-          <h2>Let's build something useful with AI.</h2>
-          <p>Open to collaboration on AI and automation projects. All of my work is public on GitHub.</p>
+          <h2>Let's put AI to work in your business.</h2>
+          <p class="lead">Tell me about the process you want to automate or the agent you want to build, and I'll get back to you with a plan.</p>
         </div>
-        <a class="btn light" href="https://github.com/ramshakhan3222" target="_blank" rel="noopener">Contact via GitHub</a>
+        <div class="channels">
+          <a class="channel" href="mailto:ramshakhan3222@gmail.com"><div><small>Email</small><strong>ramshakhan3222@gmail.com</strong></div><em>Write →</em></a>
+          <a class="channel" href="https://www.upwork.com/freelancers/~019d8d0c1aa945c75b" target="_blank" rel="noopener"><div><small>Upwork</small><strong>Ramsha K. · Rising Talent</strong></div><em>Hire →</em></a>
+          <a class="channel" href="https://github.com/ramshakhan3222" target="_blank" rel="noopener"><div><small>GitHub</small><strong>github.com/ramshakhan3222</strong></div><em>Follow →</em></a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer>
     <div class="wrap">
-      <span>© <span id="year">2026</span> Ramsha Khan</span>
-      <span>Projects build on open-source work; see each repository for its license.</span>
+      <span>© <span id="year">2026</span> Ramsha Khan · AI Engineer</span>
+      <span>Open-source projects build on others' work; see each repository for its license.</span>
     </div>
   </footer>
 
