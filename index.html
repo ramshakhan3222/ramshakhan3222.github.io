@@ -244,9 +244,7 @@
     .contact .btn.outline:hover { background: rgba(255, 255, 255, .08); }
     .contact h2 { font-size: clamp(2.5rem, 5.4vw, 4.4rem); max-width: 14ch; line-height: 1.04; }
     .contact-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: end; }
-    .contact .mail { display: inline-block; margin-top: 10px; font-size: clamp(1.3rem, 2.6vw, 2rem); font-weight: 400; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; overflow-wrap: anywhere; }
-    .contact .sub { margin-top: 18px; font-size: 1.08rem; max-width: 44ch; }
-    .contact small { display: block; font-weight: 600; font-size: 0.92rem; }
+    .contact .sub { margin-top: 0; font-size: 1.08rem; max-width: 44ch; }
 
     footer { background: #0a1320; color: #93a3ba; font-size: 0.9rem; }
     footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 28px; padding-bottom: 28px; }
@@ -726,13 +724,10 @@
       <div class="wrap contact-grid">
         <h2>Have a process worth automating?</h2>
         <div>
-          <small>Email me</small>
-          <a class="mail" href="mailto:ramshakhan3222@gmail.com">ramshakhan3222@gmail.com</a>
           <p class="sub">Tell me about the process you want to automate or the agent you want to build, and I'll get back to you with a plan.</p>
           <div class="actions">
             <a class="btn dark" href="https://www.upwork.com/freelancers/~019d8d0c1aa945c75b" target="_blank" rel="noopener">Hire me on Upwork</a>
             <a class="btn outline" href="https://github.com/ramshakhan3222" target="_blank" rel="noopener">GitHub</a>
-            <button class="btn outline" id="copy" type="button" style="background:none"><span aria-live="polite">Copy email</span></button>
           </div>
         </div>
       </div>
@@ -958,14 +953,6 @@
       });
       stage.addEventListener("pointerleave", () => { over = false; });
     }
-
-    // Copy email
-    const copy = $("#copy"), label = $("span", copy);
-    copy.addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText("ramshakhan3222@gmail.com"); label.textContent = "Copied"; }
-      catch { label.textContent = "Couldn't copy"; }
-      setTimeout(() => { label.textContent = "Copy email"; }, 2000);
-    });
   }
   </script>
 </body>
